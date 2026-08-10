@@ -1,203 +1,566 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KARETO_BOY - Student Developer Portfolio">
-  <title>KARETO_BOY | Student Developer</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1020;
-      color: #eef2ff;
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1100px, 92%); margin: auto; }
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(11,16,32,.92);
-      border-bottom: 1px solid #26304d;
-      backdrop-filter: blur(10px);
-    }
-    .nav-inner {
-      min-height: 64px; display: flex; align-items: center;
-      justify-content: space-between; gap: 20px;
-    }
-    .logo { font-weight: 800; letter-spacing: 1px; }
-    .nav-links { display: flex; gap: 18px; font-size: 14px; color: #b9c2dd; }
-    .nav-links a:hover { color: white; }
-    .hero { padding: 90px 0 70px; }
-    .badge {
-      display: inline-block; padding: 7px 12px; border-radius: 999px;
-      background: #18213d; color: #b9c8ff; font-size: 13px; margin-bottom: 18px;
-    }
-    h1 { font-size: clamp(42px, 9vw, 78px); line-height: .98; margin-bottom: 18px; }
-    .hero p { max-width: 680px; color: #b9c2dd; font-size: 18px; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn {
-      display: inline-block; padding: 12px 18px; border-radius: 10px;
-      border: 1px solid #34405f; background: #151d35; font-weight: 700;
-    }
-    .btn.primary { background: #eef2ff; color: #0b1020; border-color: #eef2ff; }
-    section { padding: 70px 0; }
-    .section-title { font-size: 30px; margin-bottom: 12px; }
-    .section-subtitle { color: #9faac7; margin-bottom: 28px; }
-    .about, .project, .skill {
-      background: #11182c; border: 1px solid #26304d; border-radius: 16px;
-    }
-    .about { padding: 25px; max-width: 800px; }
-    .about p { color: #b9c2dd; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .project { padding: 24px; }
-    .project h3 { font-size: 21px; margin-bottom: 6px; }
-    .status { font-size: 12px; color: #aeb9d7; margin-bottom: 15px; }
-    .project p { color: #b9c2dd; }
-    .project ul { margin: 15px 0 0 18px; color: #b9c2dd; }
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill { padding: 10px 14px; font-size: 14px; }
-    .contact-box {
-      text-align: center; padding: 35px 20px; border-radius: 18px;
-      background: #11182c; border: 1px solid #26304d;
-    }
-    .contact-box p { color: #b9c2dd; margin: 10px auto 22px; max-width: 600px; }
-    footer { border-top: 1px solid #26304d; padding: 25px 0; color: #8f9ab7; font-size: 13px; }
-    @media (max-width: 700px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 65px; }
-      .grid { grid-template-columns: 1fr; }
-      section { padding: 55px 0; }
-    }
-  </style>
-</head>
-<body>
-  <nav>
-    <div class="container nav-inner">
-      <div class="logo">KARETO_BOY</div>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <main>
-    <header class="hero container">
-      <span class="badge">Student Developer</span>
-      <h1>KARETO_BOY</h1>
-      <p>
-        I build practical software projects while developing my skills in
-        Android development, web development, databases and programming.
-      </p>
-      <div class="buttons">
-        <a class="btn primary" href="#projects">View My Projects</a>
-        <a class="btn" href="https://wa.me/2349071286043" target="_blank" rel="noopener">WhatsApp Me</a>
-      </div>
+    <title>KARETO_BOY | Student Developer</title>
+
+    <meta name="description" content="KARETO_BOY - Student Developer building practical software projects in Android development, web development, databases and programming.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #070d1f;
+            color: #f3f6ff;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 13, 31, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1d2948;
+        }
+
+        .nav-inner {
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #b7c2df;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 9px 18px;
+            border-radius: 30px;
+            background: #172449;
+            color: #b9c8ff;
+            border: 1px solid #2a3a68;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 10vw, 90px);
+            line-height: 1;
+            margin-bottom: 28px;
+            letter-spacing: -3px;
+        }
+
+        .hero h1 span {
+            color: #9fb5ff;
+        }
+
+        .hero p {
+            max-width: 760px;
+            color: #b8c2dc;
+            font-size: clamp(18px, 3vw, 24px);
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: 1px solid #34446f;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #f2f5ff;
+            color: #0a1022;
+        }
+
+        .btn-secondary {
+            background: #111a35;
+            color: #f2f5ff;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 7vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #9daac8;
+            margin-bottom: 45px;
+            font-size: 18px;
+        }
+
+        /* ABOUT */
+        .about-card {
+            background: #0e162c;
+            border: 1px solid #202e51;
+            border-radius: 22px;
+            padding: 35px;
+        }
+
+        .about-card p {
+            color: #b9c3dc;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        /* PROJECTS */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #0e162c;
+            border: 1px solid #202e51;
+            border-radius: 22px;
+            padding: 30px;
+            transition: 0.35s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: #536ca9;
+        }
+
+        .project-number {
+            color: #91a9ff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .project-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: #aeb9d4;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: #172449;
+            color: #b9c8ff;
+            border: 1px solid #2a3a68;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        /* SKILLS */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: #101a34;
+            border: 1px solid #26375e;
+            padding: 12px 18px;
+            border-radius: 12px;
+            color: #c4cde3;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            text-align: center;
+            background: linear-gradient(145deg, #101a34, #0b1227);
+            border: 1px solid #27375e;
+            border-radius: 25px;
+            padding: 55px 25px;
+        }
+
+        .contact-box p {
+            color: #adb8d2;
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 18px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid #1d2948;
+            padding: 30px 0;
+            text-align: center;
+            color: #7885a3;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+
+            .nav-inner {
+                min-height: 65px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 100px 0 70px;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card,
+            .project-card {
+                padding: 25px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ANIMATION */
+        .fade-up {
+            animation: fadeUp 0.8s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo">KARETO_BOY</div>
+
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="container hero-content fade-up">
+
+            <div class="badge">
+                Student Developer
+            </div>
+
+            <h1>
+                KARETO_<span>BOY</span>
+            </h1>
+
+            <p>
+                I build practical software projects while developing my
+                skills in Android development, web development, databases
+                and programming.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">
+                    View My Projects
+                </a>
+
+                <a href="#contact" class="btn btn-secondary">
+                    Contact Me
+                </a>
+            </div>
+
+        </div>
     </header>
 
+
+    <!-- ABOUT -->
     <section id="about">
-      <div class="container">
-        <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">A student learning by building real projects.</p>
-        <div class="about">
-          <p>
-            I'm KARETO_BOY, a student developer interested in creating useful
-            software and improving my programming skills through practical projects.
-            I enjoy experimenting with applications, databases, Android development,
-            web technologies and project systems.
-          </p>
-        </div>
-      </div>
-    </section>
+        <div class="container">
 
-    <section id="projects">
-      <div class="container">
-        <h2 class="section-title">My Projects</h2>
-        <p class="section-subtitle">Projects I'm building and learning from.</p>
+            <h2 class="section-title">About Me</h2>
 
-        <div class="grid">
-          <article class="project">
-            <h3>ICT Center Management System</h3>
-            <div class="status">Frontend / Prototype</div>
-            <p>
-              A management-system interface designed for an ICT center.
-              The current version focuses on the user interface and system structure;
-              backend/database integration is still to be completed.
+            <p class="section-subtitle">
+                A student learning by building real projects.
             </p>
-            <ul>
-              <li>Dashboard interface</li>
-              <li>Student management interface</li>
-              <li>Computer management interface</li>
-              <li>Usage tracking interface</li>
-              <li>Reports interface</li>
-            </ul>
-          </article>
 
-          <article class="project">
-            <h3>FocusGuard</h3>
-            <div class="status">Android Project</div>
-            <p>
-              An Android project exploring app-usage monitoring and focus
-              features, including Android permissions and application restriction concepts.
-            </p>
-            <ul>
-              <li>Android app development</li>
-              <li>App usage monitoring</li>
-              <li>Permission handling</li>
-              <li>APK build and testing</li>
-              <li>GitHub project workflow</li>
-            </ul>
-            <div class="buttons">
-              <a class="btn" href="https://github.com/ahmadmuhammadkareto621-collab/Focusguad" target="_blank" rel="noopener">View on GitHub</a>
+            <div class="about-card">
+
+                <p>
+                    I'm KARETO_BOY, a Computer Science student and
+                    aspiring software developer.
+                </p>
+
+                <p>
+                    I enjoy learning by creating practical applications
+                    instead of only studying theory. My projects have
+                    given me experience with programming, web interfaces,
+                    Android development, databases and software design.
+                </p>
+
+                <p>
+                    I'm continuously improving my skills and looking for
+                    opportunities to build useful software and gain
+                    real-world experience.
+                </p>
+
             </div>
-          </article>
+
         </div>
-      </div>
     </section>
 
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+
+            <h2 class="section-title">My Projects</h2>
+
+            <p class="section-subtitle">
+                Projects I've worked on while developing my software skills.
+            </p>
+
+            <div class="projects">
+
+                <!-- PROJECT 1 -->
+                <article class="project-card">
+
+                    <div class="project-number">
+                        PROJECT 01
+                    </div>
+
+                    <h3>ICT Center Management System</h3>
+
+                    <p>
+                        A management system prototype designed for an
+                        ICT center. The project focuses on organizing
+                        student records, computer information, usage
+                        tracking and reports through a simple interface.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">UI Design</span>
+                    </div>
+
+                    <a href="#" class="btn btn-secondary">
+                        Project Prototype
+                    </a>
+
+                </article>
+
+
+                <!-- PROJECT 2 -->
+                <article class="project-card">
+
+                    <div class="project-number">
+                        PROJECT 02
+                    </div>
+
+                    <h3>FocusGuard</h3>
+
+                    <p>
+                        An Android project created to explore app usage
+                        monitoring and focus management. The project
+                        focuses on helping users understand and manage
+                        their phone app usage.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Android</span>
+                        <span class="tag">Kotlin</span>
+                        <span class="tag">Mobile Development</span>
+                    </div>
+
+                    <a href="#" class="btn btn-secondary">
+                        Android Project
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SKILLS -->
     <section id="skills">
-      <div class="container">
-        <h2 class="section-title">Skills I'm Developing</h2>
-        <p class="section-subtitle">Technologies and tools I've been working with.</p>
-        <div class="skills">
-          <div class="skill">Python</div>
-          <div class="skill">HTML</div>
-          <div class="skill">CSS</div>
-          <div class="skill">JavaScript</div>
-          <div class="skill">SQLite</div>
-          <div class="skill">Android / Kotlin</div>
-          <div class="skill">Git & GitHub</div>
-          <div class="skill">Project Documentation</div>
+        <div class="container">
+
+            <h2 class="section-title">Skills I'm Developing</h2>
+
+            <p class="section-subtitle">
+                Technologies and areas I'm currently learning through
+                practical projects.
+            </p>
+
+            <div class="skills">
+
+                <span class="skill">HTML</span>
+                <span class="skill">CSS</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Python</span>
+                <span class="skill">Kotlin</span>
+                <span class="skill">Android Development</span>
+                <span class="skill">SQLite</span>
+                <span class="skill">Git & GitHub</span>
+                <span class="skill">Database Design</span>
+                <span class="skill">Software Development</span>
+
+            </div>
+
         </div>
-      </div>
     </section>
 
+
+    <!-- CONTACT -->
     <section id="contact">
-      <div class="container">
-        <div class="contact-box">
-          <h2 class="section-title">Let's Connect</h2>
-          <p>
-            If you want to discuss a project, software idea, or technology,
-            you can reach me through WhatsApp or email.
-          </p>
-          <div class="buttons" style="justify-content:center;">
-            <a class="btn primary" href="https://wa.me/2349071286043" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn" href="mailto:ahmadmuhammadkareto621@gmail.com">Email Me</a>
-            <a class="btn" href="https://github.com/ahmadmuhammadkareto621-collab" target="_blank" rel="noopener">GitHub</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+        <div class="container">
 
-  <footer>
-    <div class="container">
-      © 2026 KARETO_BOY · Student Developer
-    </div>
-  </footer>
+            <div class="contact-box">
+
+                <h2 class="section-title">
+                    Let's Connect
+                </h2>
+
+                <p>
+                    I'm a student developer building my skills through
+                    practical projects. If you'd like to discuss a
+                    project, collaboration or software idea, feel free
+                    to get in touch.
+                </p>
+
+                <div class="buttons" style="justify-content:center;">
+
+                    <a href="mailto:YOUR_EMAIL_HERE"
+                       class="btn btn-primary">
+                        Email Me
+                    </a>
+
+                    <a href="https://wa.me/YOUR_WHATSAPP_NUMBER"
+                       class="btn btn-secondary">
+                        WhatsApp Me
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>
+                © 2026 KARETO_BOY. Built while learning and growing.
+            </p>
+        </div>
+    </footer>
+
 </body>
 </html>
